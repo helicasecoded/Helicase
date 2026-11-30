@@ -1,1 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helicase – Apps, games and tools by Helicase</title>
+<meta name="description" content="Free Android apps, games, tools and study trackers. Download the APK in one click.">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F7; --surface:#FFFFFF; --ink:#14213D; --muted:#55627D; --line:#D5DCE8;
+  --accent:#2F5BFF; --accent-ink:#FFFFFF; --soft:#E1E8FF;
+  --head:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0E1630; --surface:#17224A; --ink:#EAF0FF; --muted:#9FAECF; --line:#2A3866; --accent:#7C9CFF; --accent-ink:#0E1630; --soft:#22305F}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.02em}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 1.35rem var(--head);text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:6px}
+nav a{text-decoration:none;font-weight:500;padding:8px 12px;border-radius:999px;color:var(--muted)}
+nav a:hover{background:var(--soft);color:var(--ink)}
+
+.hero{padding:56px 0 24px}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);font-weight:800;max-width:14ch}
+.hero p{max-width:46ch;color:var(--muted);font-size:1.2rem;margin:18px 0 28px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;padding:12px 22px;border-radius:12px;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.helix{display:block;width:100%;height:auto;margin-top:36px;color:var(--accent)}
+
+section{padding:56px 0}
+section h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{font:500 .95rem var(--body);padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 14px 4px;background:var(--soft)}
+.shots a,.shots .ph{flex:0 0 auto;scroll-snap-align:start;width:128px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center;padding:6px}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{font-size:1.4rem;font-weight:700}
+.cat{font-size:.85rem;font-weight:600;color:var(--accent);white-space:nowrap}
+.card p{margin:0;color:var(--muted);font-size:1rem}
+.meta{font-size:.9rem;color:var(--muted)}
+.card .btn{margin-top:auto;justify-content:center}
+.empty{color:var(--muted);padding:24px 0}
+
+.about{display:grid;gap:28px;grid-template-columns:1fr}
+@media(min-width:800px){.about{grid-template-columns:1.2fr 1fr;gap:56px}}
+.about p{margin:0 0 14px;max-width:58ch}
+.facts{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts span:first-child{color:var(--muted)}
+.how{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:8px}
+.how ol{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+.how li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Helicase</a>
+    <nav aria-label="Main">
+      <a href="#apps">Apps</a>
+      <a href="#about">About</a>
+      <a href="https://github.com/helicasecoded" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Apps you can download and use today.</h1>
+      <p>Games, tools, study trackers and more. Built by one developer, free to install on Android. Pick an app and tap Download.</p>
+      <a class="btn" href="#apps">Browse apps</a>
+      <svg class="helix" id="helix" viewBox="0 0 1000 140" role="img" aria-label="A DNA strand unzipping from left to right"></svg>
+    </div>
+  </div>
+
+  <section id="apps">
+    <div class="wrap">
+      <h2>All apps</h2>
+      <p class="sub">Every app is a direct APK download. Scroll the screenshots to see how each one looks.</p>
+      <div class="chips" id="chips" role="group" aria-label="Filter apps by category"></div>
+      <div class="grid" id="grid"></div>
+      <div class="how">
+        <h3 style="font-size:1.2rem">How to install an APK</h3>
+        <ol>
+          <li>Tap Download on the app you want.</li>
+          <li>Open the downloaded file. If Android asks, allow installs from this source.</li>
+          <li>Tap Install, then open the app.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About Helicase</h2>
+        <p>Helicase is the enzyme that unzips DNA so everything else can begin. This site works the same way: one place where my apps start their life and reach you.</p>
+        <p>I build games, productivity tools, study trackers and social apps, often with AI as my coding partner. Each app here is something I use or wanted to exist. They are free to download.</p>
+        <p>Found a bug or have an idea? Open an issue on GitHub and I will take a look.</p>
+        <a class="btn ghost" href="https://github.com/helicasecoded" rel="noopener">View my GitHub</a>
+      </div>
+      <ul class="facts">
+        <li><span>Developer</span><span>helicasecoded</span></li>
+        <li><span>Platform</span><span>Android (APK)</span></li>
+        <li><span>Price</span><span>Free</span></li>
+        <li><span>Apps listed</span><span id="count">0</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Helicase. All rights reserved.</span>
+    <a href="https://github.com/helicasecoded" rel="noopener">github.com/helicasecoded</a>
+  </div>
+</footer>
+
+<script>
+/* ============ EDIT HERE: your apps ============
+   To add an app: upload its APK to the GitHub Release, put screenshots in the
+   "images" folder of this repo, then copy one block below and change the text.
+   apk   = exact file name of the APK in the Release
+   shots = screenshot paths inside the repo (any number)
+*/
+const RELEASE = "https://github.com/helicasecoded/Helicase/releases/download/apps/";
+const APPS = [
+  {
+    name: "Sample Game",
+    cat: "Games",
+    desc: "Write what the game is, how it plays and what makes it fun, in two or three sentences.",
+    version: "1.0",
+    size: "25 MB",
+    apk: "sample-game.apk",
+    shots: ["images/sample-game-1.jpg", "images/sample-game-2.jpg", "images/sample-game-3.jpg"]
+  },
+  {
+    name: "Sample Study Tracker",
+    cat: "Study",
+    desc: "Explain what the app tracks and how it helps students stay on schedule.",
+    version: "1.0",
+    size: "12 MB",
+    apk: "sample-study-tracker.apk",
+    shots: ["images/sample-study-1.jpg", "images/sample-study-2.jpg"]
+  }
+];
+/* ============ end of edit area ============ */
+
+const grid = document.getElementById("grid");
+const chips = document.getElementById("chips");
+let active = "All";
+
+function card(a){
+  const shots = (a.shots || []).map((s, i) =>
+    `<a href="${s}" target="_blank" rel="noopener" aria-label="${a.name} screenshot ${i + 1}"><img src="${s}" alt="${a.name} screenshot ${i + 1}" loading="lazy" onerror="this.parentNode.outerHTML='<div class=ph>Screenshot coming soon</div>'"></a>`
+  ).join("");
+  return `<article class="card">
+    ${shots ? `<div class="shots">${shots}</div>` : ""}
+    <div class="body">
+      <div class="top"><h3>${a.name}</h3><span class="cat">${a.cat}</span></div>
+      <p>${a.desc}</p>
+      <div class="meta">Version ${a.version} · ${a.size} · Android</div>
+      <a class="btn" href="${RELEASE}${a.apk}" download>Download APK</a>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const list = APPS.filter(a => active === "All" || a.cat === active);
+  grid.innerHTML = list.length ? list.map(card).join("") : '<p class="empty">No apps in this category yet.</p>';
+  [...chips.children].forEach(c => c.setAttribute("aria-pressed", c.dataset.cat === active));
+}
+
+const cats = ["All", ...new Set(APPS.map(a => a.cat))];
+chips.innerHTML = cats.map(c => `<button class="chip" data-cat="${c}" aria-pressed="false">${c}</button>`).join("");
+chips.addEventListener("click", e => {
+  if (e.target.dataset.cat){ active = e.target.dataset.cat; render(); }
+});
+document.getElementById("count").textContent = APPS.length;
+document.getElementById("yr").textContent = new Date().getFullYear();
+render();
+
+/* Hero: a DNA strand that is zipped on the left and unzipped on the right */
+(function(){
+  const svg = document.getElementById("helix");
+  const W = 1000, mid = 70, amp = 52;
+  let top = "", bot = "", rungs = "";
+  for (let x = 0; x <= W; x += 10){
+    const y = Math.sin(x / 52) * amp;
+    top += (x ? "L" : "M") + x + " " + (mid + y).toFixed(1);
+    bot += (x ? "L" : "M") + x + " " + (mid - y).toFixed(1);
+  }
+  for (let x = 12; x <= W; x += 22){
+    const y = Math.sin(x / 52) * amp;
+    const open = Math.max(0, 1 - x / (W * 0.9));
+    if (open <= 0.04) continue;
+    const half = Math.abs(y) * open;
+    rungs += `<line x1="${x}" y1="${(mid - half).toFixed(1)}" x2="${x}" y2="${(mid + half).toFixed(1)}" stroke-width="3" stroke-linecap="round" opacity="${(0.25 + open * 0.75).toFixed(2)}"/>`;
+  }
+  svg.innerHTML = `<g fill="none" stroke="currentColor" stroke-linecap="round">${rungs}<path d="${top}" stroke-width="5"/><path d="${bot}" stroke-width="5" opacity=".45"/></g>`;
+})();
+</script>
+</body>
+</html>
 
