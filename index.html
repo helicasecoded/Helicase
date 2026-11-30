@@ -56,6 +56,7 @@ section h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;margin-bottom:8px}
 .shots{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 14px 4px;background:var(--soft)}
 .shots a,.shots .ph{flex:0 0 auto;scroll-snap-align:start;width:128px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center;padding:6px}
 .shots img{width:100%;height:100%;object-fit:cover;display:block}
+.shots.land a,.shots.land .ph{width:240px;aspect-ratio:16/9}
 .body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .card h3{font-size:1.4rem;font-weight:700}
@@ -147,28 +148,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* ============ EDIT HERE: your apps ============
    To add an app: upload its APK to the GitHub Release, put screenshots in the
    "images" folder of this repo, then copy one block below and change the text.
-   apk   = exact file name of the APK in the Release
+   tag   = the Release tag the APK was uploaded to
+   apk   = exact file name of the APK in that Release
+   land  = true if screenshots are landscape (games)
    shots = screenshot paths inside the repo (any number)
 */
-const RELEASE = "https://github.com/helicasecoded/Helicase/releases/download/apps/";
+const RELEASE = "https://github.com/helicasecoded/Helicase/releases/download/";
 const APPS = [
   {
-    name: "Sample Game",
+    name: "Flux Runner",
     cat: "Games",
-    desc: "Write what the game is, how it plays and what makes it fun, in two or three sentences.",
+    desc: "Every death changes the level. Run, jump and dodge spikes and spinning blades to reach the exit door, but the level you retry is never quite the one that beat you. You get 5 lives, a hint button for when you\u2019re stuck, and 17 pages of levels that unlock one by one. Each level opens with a cryptic Latin clue to read. Plays in English and Hindi.",
     version: "1.0",
-    size: "25 MB",
-    apk: "sample-game.apk",
-    shots: ["images/sample-game-1.jpg", "images/sample-game-2.jpg", "images/sample-game-3.jpg"]
+    size: "7.16 MB",
+    tag: "apps",
+    apk: "FluxRunner.apk",
+    land: true,
+    shots: ["images/Screenshot_20261130_130157.jpg", "images/Screenshot_20261130_130205.jpg", "images/Screenshot_20261130_130215.jpg", "images/Screenshot_20261130_130243.jpg"]
   },
   {
-    name: "Sample Study Tracker",
-    cat: "Study",
-    desc: "Explain what the app tracks and how it helps students stay on schedule.",
+    name: "Multipurpose",
+    cat: "Tools",
+    desc: "All your document tools in one app. Merge, split, compress and rotate PDFs, turn photos into PDFs, scan documents with your camera, convert and resize images to an exact KB, lock or unlock PDFs, and pull text out of photos with OCR. Slides to Notes turns dark slides into print-ready black and white notes, and Exam Photo & Signature sizes your photo for forms. It works offline and your files never leave your phone.",
     version: "1.0",
-    size: "12 MB",
-    apk: "sample-study-tracker.apk",
-    shots: ["images/sample-study-1.jpg", "images/sample-study-2.jpg"]
+    size: "55.64 MB",
+    tag: "multipurpose",
+    apk: "multipurpose.apk",
+    shots: ["images/Screenshot_20261130_130654.jpg", "images/Screenshot_20261130_130703.jpg", "images/Screenshot_20261130_130658.jpg", "images/Screenshot_20261130_130717.jpg"]
   }
 ];
 /* ============ end of edit area ============ */
@@ -182,12 +188,12 @@ function card(a){
     `<a href="${s}" target="_blank" rel="noopener" aria-label="${a.name} screenshot ${i + 1}"><img src="${s}" alt="${a.name} screenshot ${i + 1}" loading="lazy" onerror="this.parentNode.outerHTML='<div class=ph>Screenshot coming soon</div>'"></a>`
   ).join("");
   return `<article class="card">
-    ${shots ? `<div class="shots">${shots}</div>` : ""}
+    ${shots ? `<div class="shots${a.land ? " land" : ""}">${shots}</div>` : ""}
     <div class="body">
       <div class="top"><h3>${a.name}</h3><span class="cat">${a.cat}</span></div>
       <p>${a.desc}</p>
       <div class="meta">Version ${a.version} · ${a.size} · Android</div>
-      <a class="btn" href="${RELEASE}${a.apk}" download>Download APK</a>
+      <a class="btn" href="${RELEASE}${a.tag}/${a.apk}" download>Download APK</a>
     </div>
   </article>`;
 }
@@ -229,4 +235,3 @@ render();
 </script>
 </body>
 </html>
-
